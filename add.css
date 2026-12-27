@@ -1,0 +1,33 @@
+/* 홈 화면에 추가: 새 주소에만 있다 */
+#add{position:absolute;z-index:2;left:var(--l);top:calc(74px + var(--t));display:flex;align-items:center;height:44px;border-radius:22px;font-size:14px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;transition:opacity .25s;animation:add-in .5s cubic-bezier(.2,.9,.3,1.1) both}
+#add[hidden]{display:none}
+@keyframes add-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.has-sheet #add{opacity:0;pointer-events:none;visibility:hidden}
+#add-go{display:flex;align-items:center;gap:8px;height:44px;padding:0 2px 0 7px}
+.appicon{display:block;border-radius:23%;box-shadow:0 0 0 .5px var(--line),0 1px 3px rgba(0,0,0,.14)}
+#add-x{width:34px;height:44px;display:grid;place-items:center;color:var(--sub)}
+#add-x svg{width:14px;height:14px;stroke-width:2.2}
+#guide{width:100%;max-width:440px;max-height:92%;margin:auto auto 0;padding:24px 20px calc(18px + var(--b));border:0;border-radius:26px 26px 0 0;background:var(--solid);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+#guide::backdrop{background:rgba(10,16,30,.42)}
+#guide[open]{animation:guide-in .4s cubic-bezier(.22,.9,.28,1)}
+@keyframes guide-in{from{transform:translateY(60%);opacity:0}}
+#guide header{display:flex;align-items:center;gap:14px;padding-right:40px}
+#guide h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.03em}
+#guide header p{font-size:14px;color:var(--sub);margin-top:2px}
+#guide .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fill)}
+#guide .x::after{content:"";position:absolute;inset:-6px}
+#guide .x svg{width:16px;height:16px;stroke-width:2.2}
+#guide ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+#guide li{display:grid;grid-template-columns:106px minmax(0,1fr);gap:13px;align-items:center;font-size:15.5px;line-height:1.4;letter-spacing:-.02em}
+#guide li small{display:block;font-size:13px;line-height:1.4;color:var(--sub);margin-top:2px}
+.pic{height:62px;border-radius:16px;background:var(--fill);display:grid;place-items:center;color:var(--acc)}
+.pic svg{width:28px;height:28px}
+.pic .rd{width:40px;height:40px;border-radius:50%;background:var(--solid);display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.16);color:var(--ink)}
+.pic .row{display:flex;align-items:center;gap:5px;background:var(--solid);color:var(--ink);border-radius:9px;padding:6px 7px;font-size:10.5px;font-weight:600;letter-spacing:-.05em;box-shadow:0 1px 5px rgba(0,0,0,.14);white-space:nowrap}
+.pic .row svg{width:15px;height:15px}
+.pic .ok{background:var(--acc);color:light-dark(#fff,#0c1a30);font-size:14px;font-weight:700;border-radius:15px;padding:5px 14px}
+#guide .say{margin-top:18px;font-size:15.5px;line-height:1.5}
+#guide .acts{display:grid;gap:8px;margin-top:20px}
+#guide .big{height:50px;border-radius:15px;font-size:16px;font-weight:700;background:var(--fill)}
+#guide .big.on{background:var(--acc);color:light-dark(#fff,#0c1a30)}
+@media(min-width:760px){#add{left:auto;right:var(--r);top:auto;bottom:calc(24px + var(--b))}#guide{margin:auto;border-radius:26px}}

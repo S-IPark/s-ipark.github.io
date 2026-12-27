@@ -97,7 +97,7 @@ const CAT='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="2
 const need=z=>key!=null?0:z<14.55?950:z<15.1?(flat?600:450):z<15.5?300:0;
 let queued=0;
 function declutter(){if(queued)return;queued=requestAnimationFrame(()=>{queued=0;
- const z=map.getZoom(),near=z>=15.3,min=need(z),CW=map.getContainer().clientWidth,boxes=(wide()?['#side','#tools']:picked?['#title','#sheet']:['#title','#news','#tools','#dock']).map(q=>$(q).getBoundingClientRect()).map(r=>[r.left,r.top,r.right,r.bottom]),hit=a=>a[0]<3||a[2]>CW-3||boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+ const z=map.getZoom(),near=z>=15.3,min=need(z),CW=map.getContainer().clientWidth,boxes=(wide()?['#side','#tools']:picked?['#title','#sheet']:['#title','#news','#tools','#dock',...($('#add')?['#add']:[])]).map(q=>$(q).getBoundingClientRect()).map(r=>[r.left,r.top,r.right,r.bottom]),hit=a=>a[0]<3||a[2]>CW-3||boxes.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
  const shown=new Set(),size=l=>l.s??=[l.el.offsetWidth||40,l.el.offsetHeight||26];
  /* 3D에서는 가장 높은 동 위로 이름표를 띄우고 가는 선으로 잇는다 */
  const lift=l=>{const ys=feat[l.p.id].ring.map(q=>map.project(q).y),h=Math.max(...ys)-Math.min(...ys);return h<34?h/2+4:0}; /* 작은 시설은 이름이 구역을 덮지 않게 위로 */
@@ -256,7 +256,7 @@ async function start(){
  map=new maplibregl.Map({container:'map',attributionControl:false,style:{version:8,sources:{base:{type:'geojson',data:base,tolerance:.2},zones:{type:'geojson',data:zones,tolerance:.1},rail:{type:'geojson',data:rail,tolerance:.1},fade:{type:'geojson',data:fade()},edge:{type:'geojson',data:{type:'FeatureCollection',features:fade().features.slice(-1)}}},layers:layers(mode())},
   center:[127.0853,37.5834],zoom:14.4,maxZoom:18,maxPitch:60,maxBounds:[[127.0150,37.5500],[127.1405,37.6245]],antialias:true,pixelRatio:Math.min(devicePixelRatio||1,2)});
  all(false);labels();
- map.on('move',declutter);map.on('pitchend',e=>{if(!e.originalEvent)return;const p=map.getPitch();if(flat&&p>12)look(false,false);else if(!flat&&p<8)look(true,false)});map.on('resize',declutter);declutter();document.fonts?.ready.then(()=>{labs.forEach(l=>l.s=null);declutter()});
+ map.on('move',declutter);map.on('pitchend',e=>{if(!e.originalEvent)return;const p=map.getPitch();if(flat&&p>12)look(false,false);else if(!flat&&p<8)look(true,false)});map.on('resize',declutter);addEventListener('resize',declutter);declutter();document.fonts?.ready.then(()=>{labs.forEach(l=>l.s=null);declutter()});
  map.on('click',e=>{const t=C&&C.hit(e.point.x,e.point.y);if(t&&ok(byId[t]))return open(t);const f=map.queryRenderedFeatures(e.point,{layers:['z-fill','r-hit']}).find(f=>ok(byId[f.properties.id]));f?open(f.properties.id):close()});
  let hv=null;const hover=id=>{if(hv!=null)map.setFeatureState({source:'zones',id:hv},{hov:false});hv=id;if(id!=null)map.setFeatureState({source:'zones',id},{hov:true});map.getCanvas().style.cursor=id!=null?'pointer':''};
  map.on('mousemove','r-hit',()=>{if(hv==null)map.getCanvas().style.cursor='pointer'});map.on('mouseleave','r-hit',()=>{if(hv==null)map.getCanvas().style.cursor=''});map.on('mousemove','z-fill',e=>hover(e.features[0].id));map.on('mouseleave','z-fill',()=>hover(null));
