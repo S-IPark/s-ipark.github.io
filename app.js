@@ -108,7 +108,7 @@ function declutter(){if(queued)return;queued=requestAnimationFrame(()=>{queued=0
  const lone=picked&&!wide();
  for(const l of labs)if(l.home){const b=box(l),s=!hit(b);if(!l.o[2])b[1]-=42;if(s)boxes.push(b);vis(l,s)}
  /* 도서관, 문화체육센터, 출렁다리는 첫 화면에서 늘 이름이 보이게: 화면 밖이면 가장자리에 */
- const area=[wide()?PANEL+20:0,CW],HH=map.getContainer().clientHeight,low=wide()?HH-150:$('#credit').getBoundingClientRect().top-24;
+ const area=[wide()?PANEL+20:0,CW],HH=map.getContainer().clientHeight,low=wide()?HH-150:$('#dock').getBoundingClientRect().top-30;
  for(const e of edges){const q=map.project(e.at),lab=labs.find(l=>l.p===e.p&&!l.pin),w=e.el.offsetWidth||110,left=q.x<(area[0]+area[1])/2;
   const m=lab?size(lab)[0]/2:40,under=q.y>(wide()?low+110:$('#dock').getBoundingClientRect().top),out=under||q.x<area[0]+m+3||q.x>area[1]-m-3;let s=ok(e.p)&&!picked&&z<15.7&&out,y=Math.max(110,Math.min(low,q.y));
   if(s){const x=left?area[0]+(wide()?6:8):area[1]-w-8,at=t=>[x-2,t-18,x+w+2,t+18];let k=0;while(k<30&&boxes.some(b=>{const a=at(y);return a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]}))y=Math.max(110,Math.min(low,q.y))+(++k%2?1:-1)*Math.ceil(k/2)*14;
@@ -178,8 +178,8 @@ function card(p){const c=p.contractor,n=fresh[p.id],line=p.type==='철도',v=(t,
  (p.subs?`<ul class="subs">${p.subs.map(s=>`<li><b>${esc(s[0])}</b> ${num(s[1])}세대</li>`).join('')}</ul>`:'')+
  `<dl class="nxt"><dt>앞으로</dt><dd>${esc(p.next)}</dd><dt>${line?'구간':'위치'}</dt><dd>${esc(p.addr)}${p.group?'<br>'+esc(p.group):''}</dd></dl>`+(p.note?`<p class="note">${esc(p.note)}</p>`:'')+
  `<div class="log"><h3>진행 기록</h3>${p.history.map(h=>{const u=link(h.u);return u?`<a href="${u}" target="_blank" rel="noopener"><time>${day(h.d)}</time><span>${esc(h.t)}<small>${esc(src(h.u))}</small></span></a>`:`<div><time>${day(h.d)}</time><span>${esc(h.t)}</span></div>`}).join('')}</div>`+
- `<p class="foot">${md(p.checked)}에 확인했어요. 기록을 누르면 출처가 열려요.${line?'':' 3D 건물은 조감도와 층수를 보고 어림한 모형이라 실제 배치와 달라요.'}</p></div>`}
-function list(){const by=view==='stage'?[3,2,1,0]:TYPES;return by.map(g=>{const ps=data.projects.filter(p=>(view==='stage'?p.s:p.type)===g&&ok(p)).sort((a,b)=>a.d-b.d);return ps.length?`<section style="--c:${duo(view,g)}"><h3><i></i>${view==='stage'?STAGES[g]:LONG[g]}<span>${ps.length}</span></h3>${ps.map(p=>`<button type="button" data-id="${esc(p.id)}"><b>${fresh[p.id]?'<i class="dot"></i>':''}${esc(p.name)}</b><span>${esc(p.now)}</span><small>${p.id==='mml'?'아이파크 앞을 지나요':'아이파크에서 '+dist(p.d)}</small>${p.images[0]?`<img src="${esc(p.images[0].f)}" alt="" loading="lazy">`:''}</button>`).join('')}</section>`:''}).join('')}
+ `<p class="foot">${md(p.checked)}에 확인했어요. 기록을 누르면 출처가 열려요.${line?'':' 경계와 3D 건물은 위치도와 조감도를 보고 어림한 거라 실제와 달라요.'}</p></div>`}
+function list(){const by=view==='stage'?[3,2,1,0]:TYPES;return by.map(g=>{const ps=data.projects.filter(p=>(view==='stage'?p.s:p.type)===g&&ok(p)).sort((a,b)=>a.d-b.d);return ps.length?`<section style="--c:${duo(view,g)}"><h3><i></i>${view==='stage'?STAGES[g]:LONG[g]}<span>${ps.length}</span></h3>${ps.map(p=>`<button type="button" data-id="${esc(p.id)}"><b>${fresh[p.id]?'<i class="dot"></i>':''}${esc(p.name)}</b><span>${esc(p.now)}</span><small>${p.id==='mml'?'아이파크 앞을 지나요':'아이파크에서 '+dist(p.d)}</small>${p.images[0]?`<img src="${esc(p.images[0].f)}" alt="" loading="lazy">`:''}</button>`).join('')}</section>`:''}).join('')+`<p class="foot">경계와 3D 건물은 위치도와 조감도를 보고 어림한 거라 실제와 달라요. 지도 자료 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a></p>`}
 
 const sheet=$('#sheet'),body=$('#body');
 let detent='mid';
