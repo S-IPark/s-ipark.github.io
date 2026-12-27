@@ -27,7 +27,7 @@ const day=s=>{const p=String(s).split('-');return p.length===3?`${p[0]}.${+p[1]}
 const md=s=>{const p=String(s).split('-');return `${+p[1]}월 ${+p[2]}일`};
 const num=n=>Number(n).toLocaleString('ko-KR');
 
-let data,zones,rail,map,C=null,byId={},feat={},fresh={},picked=null,view='stage',key=null,flat=true,labs=[];
+let data,zones,rail,map,C=null,byId={},feat={},fresh={},picked=null,view='type',key=null,flat=true,labs=[];
 const ok=p=>key==null||(view==='stage'?p.s===key:p.type===key);
 const tone=(p,m=mode())=>view==='stage'?COL[m].stage[p.s]:COL[m].type[p.type];
 const duo=(k,v)=>k==='stage'?`light-dark(${COL.light.stage[v]},${COL.dark.stage[v]})`:`light-dark(${COL.light.type[v]},${COL.dark.type[v]})`;
@@ -110,12 +110,12 @@ function declutter(){if(queued)return;queued=requestAnimationFrame(()=>{queued=0
  /* 도서관, 문화체육센터, 출렁다리는 첫 화면에서 늘 이름이 보이게: 화면 밖이면 가장자리에 */
  const area=[wide()?PANEL+20:0,CW],HH=map.getContainer().clientHeight,low=wide()?HH-150:$('#dock').getBoundingClientRect().top-30;
  for(const e of edges){const q=map.project(e.at),lab=labs.find(l=>l.p===e.p&&!l.pin),w=e.el.offsetWidth||110,left=q.x<(area[0]+area[1])/2;
-  const m=lab?size(lab)[0]/2:40,under=q.y>(wide()?low+110:$('#dock').getBoundingClientRect().top),out=under||q.x<area[0]+m+3||q.x>area[1]-m-3;let s=ok(e.p)&&!picked&&z<15.7&&out,y=Math.max(110,Math.min(low,q.y));
+  const m=lab?size(lab)[0]/2:40,under=q.y>(wide()?low+110:$('#dock').getBoundingClientRect().top),seen=lab&&under&&!picked&&!hit(box(lab)),out=!seen&&(under||q.x<area[0]+m+3||q.x>area[1]-m-3);if(lab)lab.keep=seen?1:0;let s=ok(e.p)&&!picked&&z<15.7&&out,y=Math.max(110,Math.min(low,q.y));
   if(s){const x=left?area[0]+(wide()?6:8):area[1]-w-8,at=t=>[x-2,t-18,x+w+2,t+18];let k=0;while(k<30&&boxes.some(b=>{const a=at(y);return a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]}))y=Math.max(110,Math.min(low,q.y))+(++k%2?1:-1)*Math.ceil(k/2)*14;
    if(k>=30||y<60||y>low+(wide()?90:0))s=false;else{e.el.style.transform=`translate(${Math.round(x)}px,${Math.round(y-15)}px)`;boxes.push(at(y))}}
   e.el.classList.toggle('left',left);e.el.classList.toggle('down',under&&q.x>area[0]&&q.x<area[1]);e.el.classList.toggle('hide',!s);e.el.tabIndex=s?0:-1}
  const live=l=>l.ps?l.ps.some(ok):ok(l.p);
- for(const l of labs.filter(l=>(l.p||l.ps)&&!l.pin).sort((a,b)=>b.size-a.size)){
+ for(const l of labs.filter(l=>(l.p||l.ps)&&!l.pin).sort((a,b)=>(b.keep||0)-(a.keep||0)||b.size-a.size)){
   const b=box(l);let s=live(l)&&(l.size>=min||l.p&&!l.p.group)&&!(l.p&&l.p.id===picked)&&!lone;
   if(l.ps&&near||l.p&&l.p.group&&!near)s=false;
   if(s&&hit(b))s=false;if(s)boxes.push(b);vis(l,s)}
