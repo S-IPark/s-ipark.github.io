@@ -243,7 +243,7 @@ function apply(){if(picked&&!ok(byId[picked]))close();
 
 async function start(){
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
- let base;[data,zones,base,rail]=await Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data');return r.text()}).then(t=>JSON.parse(window.mapData=t)),get('map/zones.json?v=978599ad6e'),get('map/base.json?v=978599ad6e'),get('map/rail.json?v=978599ad6e')]);
+ let base;[data,zones,base,rail]=await Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data');return r.text()}).then(t=>JSON.parse(window.mapData=t)),get('map/zones.json?v=d4c8ec9104'),get('map/base.json?v=d4c8ec9104'),get('map/rail.json?v=d4c8ec9104')]);
  data.projects.forEach(p=>byId[p.id]=p);
  zones.features=zones.features.filter(f=>byId[f.properties.id]);
  zones.features.forEach(f=>{const id=f.properties.id;Object.assign(f.properties,{s:stageOf(byId[id]),t:byId[id].type});feat[id]={n:f.id,c:f.properties.c,ring:f.geometry.coordinates[0]}});
@@ -264,7 +264,7 @@ async function start(){
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
  addEventListener('resize',()=>{if(sheet.classList.contains('open'))rest(detent)});
  map.once('load',async()=>{panel();const h=location.hash.slice(1);
-  try{const[m,d]=await Promise.all([import('./city.js?v=978599ad6e'),get('map/city.json?v=978599ad6e')]);C=m.city(map,d,{home:base.features.find(f=>f.properties.k==='ipark')?.geometry.coordinates[0].map(M),get test(){return window.shineAt},picked:()=>picked,state:id=>ok(byId[id])?'on':'off',color:id=>byId[id]?tone(byId[id]):'#fff'});map.addLayer(C.layer);C.theme(mode())}
+  try{const[m,d]=await Promise.all([import('./city.js?v=d4c8ec9104'),get('map/city.json?v=d4c8ec9104')]);C=m.city(map,d,{home:base.features.find(f=>f.properties.k==='ipark')?.geometry.coordinates[0].map(M),get test(){return window.shineAt},picked:()=>picked,state:id=>ok(byId[id])?'on':'off',color:id=>byId[id]?tone(byId[id]):'#fff'});map.addLayer(C.layer);C.theme(mode())}
   catch(e){C=null;$('#dim').hidden=true;console.warn('3D',e)}
   if(byId[h]){look(false,false);if(C)map.jumpTo(home());open(h)}else if(C)look(false,true,calm()?0:1900);
   map.once('idle',()=>window.ready=true)});
