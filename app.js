@@ -4,7 +4,7 @@ const fade=()=>({type:'FeatureCollection',features:Array.from({length:22},(_,i)=
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>/^https?:\/\//.test(u||'')?esc(u):'';
-const SRC={"applyhome.co.kr":"청약홈","arunews.com":"한국주택경제신문","sijung.co.kr":"시정일보","urban.seoul.go.kr":"서울시 고시","news.seoul.go.kr":"서울시","heraldcorp.com":"헤럴드경제","housingherald.co.kr":"하우징헤럴드","eum.go.kr":"토지이음 고시","mt.co.kr":"머니투데이","ddmissue.com":"동대문이슈","cleanup.seoul.go.kr":"정비사업 정보몽땅","shinailbo.co.kr":"신아일보","hwasung.com":"HS화성","lh.or.kr":"LH","richgo.ai":"리치고","asiatoday.co.kr":"아시아투데이","sisaon.co.kr":"시사오늘","housingwatch.co.kr":"하우징워치","fnnews.com":"파이낸셜뉴스","kbthink.com":"KB의 생각","hankyung.com":"한국경제","newscj.com":"천지일보","inews24.com":"아이뉴스24","bloter.net":"블로터","wikileaks-kr.org":"위키리크스한국","ftoday.co.kr":"파이낸셜투데이","newssunday.co.kr":"선데이뉴스","ceoscoredaily.com":"CEO스코어데일리","metroseoul.co.kr":"메트로신문","asiae.co.kr":"아시아경제","job-post.co.kr":"잡포스트","kyongbuk.co.kr":"경북일보","newsis.com":"뉴시스","sedaily.com":"서울경제","seoul.co.kr":"서울신문","busan.com":"부산일보","businesspost.co.kr":"비즈니스포스트","mediahub.seoul.go.kr":"서울시","mtn.co.kr":"MTN","edaily.co.kr":"이데일리","straightnews.co.kr":"스트레이트뉴스","newswatch.kr":"뉴스워치","etoday.co.kr":"이투데이","jaegebal.com":"재개발닷컴","seoulapt.co.kr":"서울아파트신문","smarttoday.co.kr":"스마트투데이","tournews21.com":"투어코리아"};
+const SRC={"applyhome.co.kr":"청약홈","4th.kr":"포쓰저널","arunews.com":"한국주택경제신문","sijung.co.kr":"시정일보","urban.seoul.go.kr":"서울시 고시","news.seoul.go.kr":"서울시","heraldcorp.com":"헤럴드경제","housingherald.co.kr":"하우징헤럴드","eum.go.kr":"토지이음 고시","mt.co.kr":"머니투데이","ddmissue.com":"동대문이슈","cleanup.seoul.go.kr":"정비사업 정보몽땅","shinailbo.co.kr":"신아일보","hwasung.com":"HS화성","lh.or.kr":"LH","richgo.ai":"리치고","asiatoday.co.kr":"아시아투데이","sisaon.co.kr":"시사오늘","housingwatch.co.kr":"하우징워치","fnnews.com":"파이낸셜뉴스","kbthink.com":"KB의 생각","hankyung.com":"한국경제","newscj.com":"천지일보","inews24.com":"아이뉴스24","bloter.net":"블로터","wikileaks-kr.org":"위키리크스한국","ftoday.co.kr":"파이낸셜투데이","newssunday.co.kr":"선데이뉴스","ceoscoredaily.com":"CEO스코어데일리","metroseoul.co.kr":"메트로신문","asiae.co.kr":"아시아경제","job-post.co.kr":"잡포스트","kyongbuk.co.kr":"경북일보","newsis.com":"뉴시스","sedaily.com":"서울경제","seoul.co.kr":"서울신문","busan.com":"부산일보","businesspost.co.kr":"비즈니스포스트","mediahub.seoul.go.kr":"서울시","mtn.co.kr":"MTN","edaily.co.kr":"이데일리","straightnews.co.kr":"스트레이트뉴스","newswatch.kr":"뉴스워치","etoday.co.kr":"이투데이","jaegebal.com":"재개발닷컴","seoulapt.co.kr":"서울아파트신문","smarttoday.co.kr":"스마트투데이","tournews21.com":"투어코리아"};
 const src=u=>{let h='';try{h=new URL(u).hostname}catch{return ''}const k=Object.keys(SRC).find(k=>h===k||h.endsWith('.'+k));return k?SRC[k]:h.replace(/^(www|m)\./,'')};
 const TYPES=['모아','신통','재개발','역세권','공공','복합','시설','철도'];
 const NAMES={'모아':'모아타운','신통':'신속통합','재개발':'재개발','역세권':'역세권','공공':'공공 주도','복합':'복합개발','시설':'공공시설','철도':'면목선'};
@@ -243,7 +243,7 @@ function apply(){if(picked&&!ok(byId[picked]))close();
 
 async function start(){
  const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
- let base;[data,zones,base,rail]=await Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data');return r.text()}).then(t=>JSON.parse(window.mapData=t)),get('map/zones.json?v=d4c8ec9104'),get('map/base.json?v=d4c8ec9104'),get('map/rail.json?v=d4c8ec9104')]);
+ let base;[data,zones,base,rail]=await Promise.all([fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data');return r.text()}).then(t=>JSON.parse(window.mapData=t)),get('map/zones.json?v=45d518b964'),get('map/base.json?v=45d518b964'),get('map/rail.json?v=45d518b964')]);
  data.projects.forEach(p=>byId[p.id]=p);
  zones.features=zones.features.filter(f=>byId[f.properties.id]);
  zones.features.forEach(f=>{const id=f.properties.id;Object.assign(f.properties,{s:stageOf(byId[id]),t:byId[id].type});feat[id]={n:f.id,c:f.properties.c,ring:f.geometry.coordinates[0]}});
@@ -264,7 +264,7 @@ async function start(){
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
  addEventListener('resize',()=>{if(sheet.classList.contains('open'))rest(detent)});
  map.once('load',async()=>{panel();const h=location.hash.slice(1);
-  try{const[m,d]=await Promise.all([import('./city.js?v=d4c8ec9104'),get('map/city.json?v=d4c8ec9104')]);C=m.city(map,d,{home:base.features.find(f=>f.properties.k==='ipark')?.geometry.coordinates[0].map(M),get test(){return window.shineAt},picked:()=>picked,state:id=>ok(byId[id])?'on':'off',color:id=>byId[id]?tone(byId[id]):'#fff'});map.addLayer(C.layer);C.theme(mode())}
+  try{const[m,d]=await Promise.all([import('./city.js?v=45d518b964'),get('map/city.json?v=45d518b964')]);C=m.city(map,d,{home:base.features.find(f=>f.properties.k==='ipark')?.geometry.coordinates[0].map(M),get test(){return window.shineAt},picked:()=>picked,state:id=>ok(byId[id])?'on':'off',color:id=>byId[id]?tone(byId[id]):'#fff'});map.addLayer(C.layer);C.theme(mode())}
   catch(e){C=null;$('#dim').hidden=true;console.warn('3D',e)}
   if(byId[h]){look(false,false);if(C)map.jumpTo(home());open(h)}else if(C)look(false,true,calm()?0:1900);
   map.once('idle',()=>window.ready=true)});
