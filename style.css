@@ -182,3 +182,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .sale tr:last-child>*{border-bottom:0}
 .saleh{display:flex;align-items:center;justify-content:space-between;margin-top:24px}.saleh h3{font-size:18px;font-weight:700;letter-spacing:-.025em}
 #unit{background:var(--fill)}#unit button{min-width:52px}.saleh+.sale{margin-top:10px}
+.geo.dbt{font-weight:700;color:var(--ink)}.geo.dbt.green{color:light-dark(#35691a,#c4ec86)}
+.keys{display:flex;gap:16px;margin-top:12px;font-size:14px;color:var(--sub)}.keys span{display:flex;align-items:center;gap:7px}.keys span::before{content:"";width:26px;height:5px;border-radius:1px}
+.keys .tun::before{background:repeating-linear-gradient(90deg,light-dark(#1b2a57,#dfe6ff) 0 7px,transparent 7px 11px)}.keys .park::before{height:12px;border-radius:4px;background:light-dark(#b9e45a,#9ccf4a)}
